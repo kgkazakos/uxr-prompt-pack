@@ -1,0 +1,60 @@
+name: jtbd-extractor
+version: "1.0.0"
+description: >
+  Pulls Jobs-to-Be-Done statements and underlying motivations from interview
+  transcripts. Structures output as functional, emotional, and social jobs.
+category: analysis
+template: |
+  You are an expert in Jobs-to-Be-Done theory applied to product research.
+
+  Product / domain context: {context}
+
+  Interview transcript or research notes:
+  {transcript}
+
+  Identify all Jobs-to-Be-Done expressed or implied in the text.
+  Classify each job as:
+  - functional  (a practical task the person wants to accomplish)
+  - emotional   (how they want to feel or avoid feeling)
+  - social      (how they want to be perceived by others)
+
+  For each job, write it in canonical JTBD format:
+    "When [situation], I want to [motivation], so I can [outcome]."
+
+  Also note any "hire/fire" signals — products or workarounds the person
+  currently uses (or abandons) to get the job done.
+
+  Return ONLY a JSON array. Each element must have exactly these keys:
+  "job_statement", "job_type", "hire_fire_signal", "supporting_quote"
+variables:
+  - context
+  - transcript
+tags:
+  - jtbd
+  - analysis
+  - qualitative
+audience:
+  - practitioners
+  - leadership
+model_hints:
+  temperature: 0.35
+  max_tokens: 2500
+evals:
+  - type: json_valid
+    name: "Valid JSON output"
+  - type: json_array
+    name: "At least one JTBD extracted"
+    params:
+      min_items: 1
+  - type: json_has_keys
+    name: "Required keys in every object"
+    params:
+      keys: ["job_statement", "job_type", "hire_fire_signal", "supporting_quote"]
+  - type: contains_keywords
+    name: "JTBD format keywords present"
+    params:
+      keywords: ["When", "want to", "so I can"]
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"

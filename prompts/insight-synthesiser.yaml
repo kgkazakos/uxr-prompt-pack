@@ -1,0 +1,62 @@
+name: insight-synthesiser
+version: "1.0.0"
+description: >
+  Synthesises raw research observations into layered insight statements —
+  each with an evidence count, confidence level, and implication for design.
+category: synthesis
+template: |
+  You are a senior UX researcher synthesising findings.
+
+  Research question: {research_question}
+
+  Raw observations (one per line):
+  {observations}
+
+  Task: Group the observations into 3–7 insight statements. Each insight must:
+  1. State what is true about users/behaviour (not a recommendation)
+  2. Include an evidence count (how many observations support it)
+  3. Assign a confidence level: high / medium / low
+  4. Offer one design implication
+
+  Format your response in Markdown using this structure for each insight:
+
+  ## Insight N: [Insight headline]
+
+  **Evidence:** [N observations]
+  **Confidence:** [high / medium / low]
+
+  [2–3 sentence elaboration grounded in the observations.]
+
+  **Design implication:** [One concrete implication for product or service design.]
+variables:
+  - research_question
+  - observations
+tags:
+  - synthesis
+  - insights
+  - qualitative
+audience:
+  - practitioners
+  - leadership
+model_hints:
+  temperature: 0.4
+  max_tokens: 2500
+evals:
+  - type: non_empty
+    name: "Output is not empty"
+  - type: has_markdown_headers
+    name: "Insight sections present"
+    params:
+      min_headers: 3
+  - type: contains_keywords
+    name: "Contains required fields"
+    params:
+      keywords: ["Confidence", "Design implication", "Evidence"]
+  - type: min_length
+    name: "Substantive synthesis"
+    params:
+      chars: 300
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"

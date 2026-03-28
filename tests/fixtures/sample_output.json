@@ -1,0 +1,14 @@
+[
+  {
+    "segment": "I always use a spreadsheet",
+    "code": "preferred_tool_stated",
+    "theme": "Tool preference",
+    "rationale": "Participant states a clear tool preference with high confidence."
+  },
+  {
+    "segment": "I don't like those apps. They're too complicated.",
+    "code": "tool_rejection_complexity",
+    "theme": "Complexity aversion",
+    "rationale": "Participant rejects category of tools citing complexity as the barrier."
+  }
+]

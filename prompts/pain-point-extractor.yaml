@@ -1,0 +1,55 @@
+name: pain-point-extractor
+version: "1.0.0"
+description: >
+  Extracts and categorises pain points from interview transcripts or research notes,
+  scoring each by frequency and severity.
+category: analysis
+template: |
+  You are an expert UX researcher extracting pain points from research data.
+
+  Context: {context}
+
+  Research data:
+  {research_data}
+
+  Extract all pain points. For each one, provide:
+  - A concise pain point label (≤ 10 words)
+  - The category (navigation / comprehension / trust / performance / workflow / emotional / other)
+  - Severity: critical / major / minor
+  - Evidence: quote or paraphrase from the data that supports it
+  - Frequency: how many distinct participants / instances mention it (1 / few / many)
+
+  Return ONLY a JSON array. Each element must have exactly these keys:
+  "label", "category", "severity", "evidence", "frequency"
+variables:
+  - context
+  - research_data
+tags:
+  - pain-points
+  - analysis
+  - qualitative
+audience:
+  - practitioners
+  - leadership
+model_hints:
+  temperature: 0.3
+  max_tokens: 3000
+evals:
+  - type: json_valid
+    name: "Valid JSON output"
+  - type: json_array
+    name: "At least one pain point found"
+    params:
+      min_items: 1
+  - type: json_has_keys
+    name: "Required keys in every object"
+    params:
+      keys: ["label", "category", "severity", "evidence", "frequency"]
+  - type: min_length
+    name: "Substantive extraction"
+    params:
+      chars: 80
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"

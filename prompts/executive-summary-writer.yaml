@@ -1,0 +1,69 @@
+name: executive-summary-writer
+version: "1.0.0"
+description: >
+  Generates a one-page executive summary from a full research report — written
+  for a non-researcher leadership audience, structured around decisions and risks.
+category: communication
+template: |
+  You are a UX research lead writing an executive summary for a product leadership audience.
+
+  Research report:
+  {research_report}
+
+  Audience context: {audience_context}
+
+  Write a one-page executive summary structured as follows:
+
+  ## What we studied
+  One sentence on the research question and method.
+
+  ## Who we talked to
+  One sentence on participants (n, profile, method).
+
+  ## What we found
+  3–5 top-line findings. Each in one sentence. Lead with the finding, not the evidence.
+
+  ## What this means for decisions
+  2–3 concrete implications for product, design, or strategy decisions that leadership needs to make.
+
+  ## Risks if we don't act
+  1–2 sentences on the cost of inaction.
+
+  ## Recommended next steps
+  3 bullet points maximum.
+
+  Write in plain language. Avoid researcher jargon. Target 250 words maximum.
+variables:
+  - research_report
+  - audience_context
+tags:
+  - communication
+  - executive-summary
+  - synthesis
+audience:
+  - practitioners
+  - leadership
+model_hints:
+  temperature: 0.4
+  max_tokens: 1500
+evals:
+  - type: has_markdown_headers
+    name: "Required sections present as headers"
+    params:
+      min_headers: 5
+  - type: contains_keywords
+    name: "All required sections present"
+    params:
+      keywords: ["What we studied", "What we found", "Recommended next steps"]
+  - type: max_length
+    name: "Within one-page limit"
+    params:
+      chars: 2500
+  - type: min_length
+    name: "Substantive summary"
+    params:
+      chars: 200
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"

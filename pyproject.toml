@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uxr-prompt-pack"
+version = "1.0.0"
+description = "Versioned LLM prompt library for UX research tasks, with built-in output evals"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Kostas Kazakos", email = "kostas@cpr.so" }]
+keywords = ["ux-research", "llm", "prompts", "qualitative", "evals", "cpr"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.20"]
+gemini = ["google-generativeai>=0.5"]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+all = [
+    "openai>=1.0",
+    "anthropic>=0.20",
+    "google-generativeai>=0.5",
+]
+
+[project.scripts]
+uxr-prompt-pack = "uxr_prompt_pack.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/kgkazakos/uxr-prompt-pack"
+Repository = "https://github.com/kgkazakos/uxr-prompt-pack"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["uxr_prompt_pack*"]
+
+[tool.setuptools.package-data]
+uxr_prompt_pack = ["../prompts/*.yaml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

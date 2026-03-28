@@ -1,0 +1,52 @@
+name: participant-screener
+version: "1.0.0"
+description: >
+  Generates a recruitment screener with inclusion/exclusion criteria and
+  disqualification logic from a study brief.
+category: planning
+template: |
+  You are an expert UX researcher designing a participant recruitment screener.
+
+  Study brief: {study_brief}
+
+  Target n: {target_n} participants
+  Method: {method}
+
+  Generate a recruitment screener with:
+  1. **Screening questions** (5–8 questions) — use multiple choice or yes/no where possible
+  2. **Quota targets** — specify how many participants per key segment
+  3. **Disqualification logic** — for each question, state which answers disqualify the respondent and why
+  4. **Red-flag indicators** — signs of professional respondents or fraudulent entries to watch for
+
+  Format as Markdown. Use bold labels: **Q1**, **Q2**, etc.
+  After each question, include *[Disqualify if: ...]*
+variables:
+  - study_brief
+  - target_n
+  - method
+tags:
+  - planning
+  - recruitment
+  - screener
+audience:
+  - practitioners
+model_hints:
+  temperature: 0.4
+  max_tokens: 2000
+evals:
+  - type: has_markdown_headers
+    name: "Section headers present"
+    params:
+      min_headers: 2
+  - type: contains_keywords
+    name: "Required sections present"
+    params:
+      keywords: ["Disqualif", "Quota", "Red-flag"]
+  - type: min_length
+    name: "Substantive screener"
+    params:
+      chars: 300
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"

@@ -1,0 +1,58 @@
+name: affinity-clusterer
+version: "1.0.0"
+description: >
+  Groups raw research notes, observations, or quotes into an affinity diagram.
+  Returns a nested JSON structure of clusters and sub-clusters.
+category: synthesis
+template: |
+  You are an expert UX researcher facilitating affinity diagramming.
+
+  Context / domain: {context}
+
+  Raw notes (one note per line — each note may be a quote, observation, or data point):
+  {notes}
+
+  Task:
+  1. Group the notes into 4–8 top-level affinity clusters.
+  2. Within each cluster, identify 2–4 sub-clusters.
+  3. Give each cluster and sub-cluster a concise descriptive label.
+  4. Assign every note to exactly one sub-cluster.
+
+  Return ONLY a JSON array of top-level clusters. Each cluster must have:
+  - "cluster_label": string
+  - "sub_clusters": array, each with:
+      - "sub_label": string
+      - "notes": array of the original note strings
+
+  Do not modify or paraphrase the original notes — use them verbatim.
+variables:
+  - context
+  - notes
+tags:
+  - affinity-diagram
+  - synthesis
+  - qualitative
+audience:
+  - practitioners
+model_hints:
+  temperature: 0.4
+  max_tokens: 4000
+evals:
+  - type: json_valid
+    name: "Valid JSON output"
+  - type: json_array
+    name: "At least 4 top-level clusters"
+    params:
+      min_items: 4
+  - type: json_has_keys
+    name: "Required keys in every cluster"
+    params:
+      keys: ["cluster_label", "sub_clusters"]
+  - type: min_length
+    name: "Substantive clustering"
+    params:
+      chars: 200
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"

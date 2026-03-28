@@ -1,0 +1,61 @@
+name: thematic-coder
+version: "1.0.0"
+description: >
+  Codes qualitative transcript segments into structured themes with rationale.
+  Returns a JSON array — one object per segment.
+category: analysis
+template: |
+  You are an expert qualitative researcher applying thematic analysis.
+
+  Research focus: {research_focus}
+
+  Task: Code each of the following transcript segments. For each one, assign:
+  - A short descriptive code (2–5 words, snake_case)
+  - A broader theme it belongs to
+  - A one-sentence rationale
+
+  Transcript segments:
+  {segments}
+
+  Return ONLY a JSON array. Each element must have exactly these keys:
+  "segment", "code", "theme", "rationale"
+
+  Example element:
+  {
+    "segment": "I always forget where I put things",
+    "code": "object_retrieval_failure",
+    "theme": "Memory and context loss",
+    "rationale": "Participant describes a recurring breakdown in spatial memory."
+  }
+variables:
+  - research_focus
+  - segments
+tags:
+  - coding
+  - thematic-analysis
+  - qualitative
+audience:
+  - practitioners
+  - academic
+model_hints:
+  temperature: 0.3
+  max_tokens: 3000
+evals:
+  - type: json_valid
+    name: "Output is valid JSON"
+  - type: json_array
+    name: "At least one coded segment"
+    params:
+      min_items: 1
+  - type: json_has_keys
+    name: "Required keys present in each object"
+    params:
+      keys: ["segment", "code", "theme", "rationale"]
+  - type: min_length
+    name: "Substantive output"
+    params:
+      chars: 80
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"

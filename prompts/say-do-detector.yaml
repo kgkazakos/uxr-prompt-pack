@@ -1,0 +1,55 @@
+name: say-do-detector
+version: "1.0.0"
+description: >
+  Detects Say-Do Gaps — mismatches between what a participant claims they do
+  and what they actually demonstrate or describe doing. Lightweight version
+  with no graph database required.
+category: analysis
+template: |
+  You are an expert qualitative researcher specialising in behavioural inconsistency analysis.
+
+  Participant ID / context: {participant_context}
+
+  Transcript or observation notes:
+  {transcript}
+
+  A Say-Do Gap occurs when a participant's stated behaviour ("I always…", "I never…",
+  "I prefer…") contradicts an observed or described behaviour elsewhere in the session.
+
+  Task:
+  1. Identify every Say-Do Gap candidate.
+  2. For each one, quote the SAY (what they claimed) and the DO (what they did or described).
+  3. Assess gap type: overstatement / understatement / social-desirability-bias / genuine-contradiction / ambiguous
+  4. Assign a confidence score: high / medium / low
+
+  Return ONLY a JSON array. Each element must have exactly these keys:
+  "say_quote", "do_quote", "gap_type", "confidence", "interpretation"
+variables:
+  - participant_context
+  - transcript
+tags:
+  - say-do-gap
+  - behavioural
+  - analysis
+  - qualitative
+audience:
+  - practitioners
+  - academic
+model_hints:
+  temperature: 0.3
+  max_tokens: 2500
+evals:
+  - type: json_valid
+    name: "Valid JSON output"
+  - type: json_array
+    name: "At least one gap candidate found"
+    params:
+      min_items: 1
+  - type: json_has_keys
+    name: "Required keys in every object"
+    params:
+      keys: ["say_quote", "do_quote", "gap_type", "confidence", "interpretation"]
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"

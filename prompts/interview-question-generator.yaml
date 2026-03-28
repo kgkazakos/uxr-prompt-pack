@@ -1,0 +1,56 @@
+name: interview-question-generator
+version: "1.0.0"
+description: >
+  Generates a structured discussion guide for a user interview from a brief.
+  Produces opening, core exploratory, probing, and closing questions, each
+  with a stated purpose.
+category: planning
+template: |
+  You are an expert UX researcher writing a semi-structured interview guide.
+
+  Study brief: {study_brief}
+
+  Target participant: {participant_profile}
+
+  Generate a discussion guide with exactly these sections:
+  1. **Warm-up** (2 questions) — build rapport, understand context
+  2. **Core exploration** (5–7 questions) — directly address the research questions
+  3. **Probing follow-ups** (3 questions) — designed to go deeper on expected evasions or surface assumptions
+  4. **Closing** (2 questions) — catch anything missed, end positively
+
+  For every question, add a one-line *Purpose* note in italics immediately below it.
+
+  Avoid leading questions. Prefer open-ended constructions. Do not use the word "feel".
+variables:
+  - study_brief
+  - participant_profile
+tags:
+  - planning
+  - interview
+  - discussion-guide
+audience:
+  - practitioners
+model_hints:
+  temperature: 0.5
+  max_tokens: 2000
+evals:
+  - type: has_markdown_headers
+    name: "Section headers present"
+    params:
+      min_headers: 4
+  - type: contains_keywords
+    name: "All four sections present"
+    params:
+      keywords: ["Warm-up", "Core", "Probing", "Closing"]
+  - type: has_bullet_points
+    name: "Questions formatted as bullets"
+    params:
+      min_bullets: 8
+  - type: min_length
+    name: "Substantive guide"
+    params:
+      chars: 400
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"

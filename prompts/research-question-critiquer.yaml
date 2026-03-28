@@ -1,0 +1,59 @@
+name: research-question-critiquer
+version: "1.0.0"
+description: >
+  Critiques a set of research questions for methodological soundness — flags
+  leading, unanswerable, and out-of-scope questions, and suggests rewrites.
+category: planning
+template: |
+  You are a methodologically rigorous UX research advisor.
+
+  Study context: {study_context}
+
+  Research questions to critique:
+  {research_questions}
+
+  For each research question, evaluate it against these criteria:
+  1. Is it answerable with the stated method?
+  2. Is it free of leading or loaded language?
+  3. Is it specific enough to guide data collection?
+  4. Is it within the scope of a single study?
+
+  For each question, provide:
+  - The original question
+  - A verdict: sound / fixable / unsound
+  - Specific issues found (or "none")
+  - A rewritten version (if fixable/unsound)
+
+  Format as Markdown with a level-3 header per question.
+variables:
+  - study_context
+  - research_questions
+tags:
+  - planning
+  - critique
+  - methodological-quality
+audience:
+  - practitioners
+  - academic
+model_hints:
+  temperature: 0.3
+  max_tokens: 2000
+evals:
+  - type: non_empty
+    name: "Output is not empty"
+  - type: has_markdown_headers
+    name: "Per-question headers present"
+    params:
+      min_headers: 1
+  - type: contains_keywords
+    name: "Verdict present"
+    params:
+      keywords: ["sound", "fixable", "unsound"]
+  - type: min_length
+    name: "Substantive critique"
+    params:
+      chars: 200
+changelog:
+  - version: "1.0.0"
+    date: "2026-03-27"
+    notes: "Initial release"
