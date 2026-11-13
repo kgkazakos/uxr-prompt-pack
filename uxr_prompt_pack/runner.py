@@ -45,7 +45,7 @@ def _call_gemini(filled: str, hints: dict[str, Any], model: str) -> str:
         import google.generativeai as genai  # type: ignore
     except ImportError as exc:
         raise ImportError("Install google-generativeai: pip install 'uxr-prompt-pack[gemini]'") from exc
-    m = genai.GenerativeModel(model or hints.get("model", "gemini-1.5-flash"))
+    m = genai.GenerativeModel(model or hints.get("model", "gemini-3.6-flash"))
     response = m.generate_content(filled)
     return response.text
 
