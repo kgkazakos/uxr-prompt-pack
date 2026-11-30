@@ -42,11 +42,14 @@ def _call_anthropic(filled: str, hints: dict[str, Any], model: str) -> str:
 
 def _call_gemini(filled: str, hints: dict[str, Any], model: str) -> str:
     try:
-        import google.generativeai as genai  # type: ignore
+        from google import genai  # type: ignore
     except ImportError as exc:
-        raise ImportError("Install google-generativeai: pip install 'uxr-prompt-pack[gemini]'") from exc
-    m = genai.GenerativeModel(model or hints.get("model", "gemini-1.5-flash"))
-    response = m.generate_content(filled)
+        raise ImportError("Install google-genai: pip install 'uxr-prompt-pack[gemini]'") from exc
+    client = genai.Client()
+    response = client.models.generate_content(
+        model=model or hints.get("model", "gemini-4-hydrogen"),
+        contents=filled,
+    )
     return response.text
 
 
